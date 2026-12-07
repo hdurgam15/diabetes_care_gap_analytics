@@ -66,19 +66,41 @@ streamlit run cdss_app/app.py
 
 ## Results
 
-*(Fill in after running. Numbers come from `analysis/data/v_measure_summary.csv` and `analysis/results/`.)*
+**Cohort:** 878 adults with diabetes (from 1,566 with a diagnosis) across 275 clinics, measurement period calendar year 2025.
 
-- Cohort: ___ patients across ___ clinics
-- M1 A1C testing: ___% · M2 poor control: ___% · M3 eye exam: ___% · M4 kidney evaluation: ___%
-- Clinic variation (chi-square, Monte Carlo p-value): ___
-- Visit pattern variation: ___
-- Cost to close the A1C testing gap: $___ · Diabetes-attributable spending in the at-risk group: $___
+| Measure | Rate |
+|---|---|
+| M1 A1C testing | 81.9% |
+| M2 A1C poor control (>9% or no valid result; lower is better) | 21.4% |
+| M3 Retinal eye exam | 42.4% |
+| M4 Kidney health evaluation (eGFR + uACR) | 53.8% |
+| Patients missing at least one screening | **58.7%** |
+
+**Variation (chi-square):**
+- **Visit pattern:** significant for all four measures. A1C testing 75.6–86.7% (p = 0.006), A1C poor control 17.6–28.3% (p = 0.013), eye exam 29.5–55.9% (p < 0.001), kidney evaluation 37.8–67.4% (p < 0.001).
+- **Clinic:** not significant (65 clinics with ≥5 patients, Monte Carlo p-values; eye exam p = 0.34, kidney p = 0.44, poor control p = 0.20).
+
+**Cost estimate:** testing the 159 untested patients twice a year costs about **$3,018** at the Medicare CLFS rate, compared with **$2.26 million** in yearly diabetes-attributable spending carried by the 188 at-risk patients (ADA 2022 estimate).
+
+**Validation:** every measure flag was recalculated independently from the raw tables, with **0 mismatches**.
+
+**Data quality:** 21 checks run; 13,290 duplicate lab results removed and 9,172 implausible A1C values flagged (test counted as done, value excluded).
+
+**Conclusion:** care gaps track how often patients engage with care, not which clinic they attend. Outreach to patients who rarely visit would likely close more gaps than clinic-level interventions.
+
+**CDSS web application:** rule-based, guideline-cited alerts for overdue A1C, eye and kidney screening and abnormal kidney results, with a population panel (1,120 living patients with diabetes) and a patient chart view. It runs locally (`streamlit run cdss_app/app.py`) and the repository includes everything needed to deploy it.
 
 ## Limitations
 
 - Synthetic data reflects Synthea's clinical models, not real care patterns. The findings demonstrate the method, not real-world performance.
 - Measures are simplified adaptations of HEDIS specifications. For example, the eye exam is counted in the measurement year only, and there are no exclusions for hospice or frailty.
 - In Synthea each clinic has a single provider, so provider-level and clinic-level variation are the same test.
+- Synthea's A1C values run low, so measure M2 is driven mainly by missing tests rather than high values.
+
+## Future work
+
+- Validate the pipeline on real (de-identified) EHR data
+- Integrate the alerts into the clinical workflow through an EHR standard such as CDS Hooks
 
 ## References
 
