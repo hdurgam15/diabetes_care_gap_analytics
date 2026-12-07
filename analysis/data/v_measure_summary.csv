@@ -1,0 +1,5 @@
+measure_id,measure_name,direction,denominator,numerator,rate_pct
+M1,A1C testing,Higher is better,878,719,81.9
+M2,A1C poor control (>9% or untested),Lower is better,878,188,21.4
+M3,Retinal eye exam,Higher is better,878,372,42.4
+M4,Kidney health evaluation (eGFR + uACR),Higher is better,878,472,53.8

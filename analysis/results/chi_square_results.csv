@@ -1,0 +1,13 @@
+factor,measure,groups,patients,chi_square,df,p_value_asymptotic,p_value_monte_carlo,p_value_used,pct_cells_expected_lt5,cramers_v,lowest_group_rate_pct,highest_group_rate_pct,significant_0.05,significant_bonferroni_0.0125
+Clinic (provider),M1 A1C testing,65,498,68.64,64,0.3231,0.32,0.32,70.0,0.371,40.0,100.0,No,No
+Clinic (provider),M2 A1C poor control (>9%),65,498,72.8,64,0.2111,0.2007,0.2007,70.0,0.382,0.0,60.0,No,No
+Clinic (provider),M3 Retinal eye exam,65,498,68.34,64,0.3321,0.335,0.335,83.1,0.37,0.0,83.3,No,No
+Clinic (provider),M4 Kidney health evaluation,65,498,65.15,64,0.4363,0.4403,0.4403,90.0,0.362,12.5,100.0,No,No
+Visit pattern,M1 A1C testing,4,878,12.45,3,0.006,,0.006,0.0,0.119,75.6,86.7,Yes,Yes
+Visit pattern,M2 A1C poor control (>9%),4,878,10.74,3,0.0132,,0.0132,0.0,0.111,17.6,28.3,Yes,No
+Visit pattern,M3 Retinal eye exam,4,878,38.45,3,0.0,,0.0,0.0,0.209,29.5,55.9,Yes,Yes
+Visit pattern,M4 Kidney health evaluation,4,878,49.52,3,0.0,,0.0,0.0,0.237,37.8,67.4,Yes,Yes
+Age group,M1 A1C testing,3,878,23.04,2,0.0,,0.0,0.0,0.162,62.3,84.9,Yes,Yes
+Age group,M2 A1C poor control (>9%),3,878,14.27,2,0.0008,,0.0008,0.0,0.127,18.8,37.7,Yes,Yes
+Age group,M3 Retinal eye exam,3,878,4.47,2,0.1068,,0.1068,0.0,0.071,37.7,45.3,No,No
+Age group,M4 Kidney health evaluation,3,878,6.34,2,0.0421,,0.0421,0.0,0.085,46.8,57.3,Yes,No

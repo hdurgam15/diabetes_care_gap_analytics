@@ -1,0 +1,22 @@
+check_id,dq_dimension,table_name,check_name,issue_count,handling,checked_at
+1,Uniqueness,raw_patients,Duplicate patient Id rows,0,Keep one row per patient Id (dedup on load),2026-11-25 17:35:22
+2,Uniqueness,raw_encounters,Duplicate encounter Id rows,0,Keep one row per encounter Id (dedup on load),2026-11-25 17:35:22
+3,Uniqueness,raw_conditions,Duplicate diagnosis rows (patient+encounter+code+date),0,Keep one row per patient+encounter+code+date,2026-11-25 17:35:23
+4,Uniqueness,raw_observations,Duplicate measure lab results (patient+code+timestamp),13290,"Keep one result per patient+code+timestamp (eGFR: keep the LOWER value, clinically conservative)",2026-11-25 17:35:24
+5,Completeness,raw_encounters,Encounters missing PROVIDER,0,Load with provider_id = NULL; excluded from provider attribution,2026-11-25 17:35:25
+6,Completeness,raw_encounters,Encounters missing ORGANIZATION,0,Load with organization_id = NULL,2026-11-25 17:35:25
+7,Completeness,raw_encounters,Encounters missing STOP time,0,Load with stop_ts = NULL (start time is used for all measure logic),2026-11-25 17:35:26
+8,Completeness,raw_conditions,Diagnoses with blank STOP date (ongoing),100623,Expected for chronic conditions; blank converted to NULL = still active,2026-11-25 17:35:27
+9,Completeness,raw_observations,Measure lab results with blank VALUE,0,Excluded from fact_observation,2026-11-25 17:35:27
+10,Validity,raw_observations,Measure lab results with non-numeric VALUE,0,Excluded from fact_observation,2026-11-25 17:35:27
+11,Validity,raw_observations,A1C values outside plausible range (3-20%),9172,"Test kept (counts as performed); value set to NULL, not used for control",2026-11-25 17:35:27
+12,Validity,raw_encounters,Unparseable encounter START timestamps,0,Excluded (no valid date to place the encounter in time),2026-11-25 17:35:27
+13,Validity,raw_encounters,Encounters where STOP is before START,0,Load with stop_ts = NULL,2026-11-25 17:35:28
+14,Validity,raw_patients,Names containing numeric suffixes (e.g. Maria123),11378,Digits stripped from first/last name on load,2026-11-25 17:35:29
+15,Consistency,raw_conditions,Diagnosis codes with more than one description,0,Codes (not descriptions) drive all logic; value sets match on code only,2026-11-25 17:35:29
+16,Consistency,raw_observations,Measure lab codes with more than one description or unit,1,Units standardized on load (eGFR -> mL/min/1.73m2),2026-11-25 17:36:00
+17,Consistency,raw_conditions,Diagnosis rows not coded in SNOMED-CT,0,Kept; diabetes value set uses SNOMED-CT codes only,2026-11-25 17:36:03
+18,Integrity,raw_encounters,Encounters referencing unknown patient,0,Excluded (orphan record),2026-11-25 17:36:03
+19,Integrity,raw_encounters,Encounters referencing unknown provider,0,Load with provider_id = NULL,2026-11-25 17:36:05
+20,Integrity,raw_providers,Providers referencing unknown organization,0,Load with organization_id = NULL,2026-11-25 17:36:07
+21,Integrity,raw_encounters,Encounters dated after patient death,1294,Flagged only; deceased patients are excluded from the cohort anyway,2026-11-25 17:36:07

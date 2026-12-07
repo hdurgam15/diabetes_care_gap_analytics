@@ -1,0 +1,13 @@
+Item,Value
+Diabetic cohort (patients),878
+Patients with NO A1C test in period,159 (18.1%)
+"Tested, but no valid A1C value",29
+Tested patients with A1C > 9%,0
+At-risk group = measure M2 (sum of the three rows above),188 (21.4%)
+,
+"Benchmark: Medicare CLFS rate, CPT 83036",$9.49 per test
+Cost to close gap (1 test each),"$1,508.91 "
+"Cost to close gap (2 tests each, ADA minimum)","$3,017.82 "
+,
+Benchmark: ADA diabetes-attributable cost,"$12,022 per person per year"
+"Annual diabetes-attributable spending, at-risk group","$2,260,136 "

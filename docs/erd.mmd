@@ -1,0 +1,94 @@
+erDiagram
+    dim_patient ||--o{ fact_encounter : "has"
+    dim_patient ||--o{ fact_condition : "has"
+    dim_patient ||--o{ fact_observation : "has"
+    dim_patient ||--o{ fact_procedure : "has"
+    dim_organization ||--o{ dim_provider : "employs"
+    dim_organization ||--o{ fact_encounter : "hosts"
+    dim_provider ||--o{ fact_encounter : "performs"
+    ref_value_set ||--o{ fact_condition : "defines code lists for"
+    dim_patient ||--o| cohort_diabetes : "qualifies for"
+    cohort_diabetes ||--|| patient_care_gaps : "measured in"
+
+    dim_patient {
+        varchar patient_id PK
+        varchar first_name
+        varchar last_name
+        date birth_date
+        date death_date
+        char gender
+        varchar race
+        varchar ethnicity
+        varchar city
+        varchar county
+        varchar zip
+    }
+    dim_organization {
+        varchar organization_id PK
+        varchar org_name
+        varchar city
+        varchar zip
+    }
+    dim_provider {
+        varchar provider_id PK
+        varchar organization_id FK
+        varchar provider_name
+        char gender
+        varchar specialty
+    }
+    fact_encounter {
+        varchar encounter_id PK
+        varchar patient_id FK
+        varchar organization_id FK
+        varchar provider_id FK
+        varchar encounter_class
+        datetime start_ts
+        datetime stop_ts
+        decimal total_claim_cost
+    }
+    fact_condition {
+        int condition_id PK
+        varchar patient_id FK
+        varchar condition_code
+        varchar condition_desc
+        date onset_date
+        date resolved_date
+    }
+    fact_observation {
+        int observation_id PK
+        varchar patient_id FK
+        datetime obs_ts
+        varchar loinc_code
+        decimal value_num
+        tinyint is_value_valid
+        varchar units
+    }
+    fact_procedure {
+        int procedure_id PK
+        varchar patient_id FK
+        datetime procedure_ts
+        varchar procedure_code
+        varchar procedure_desc
+    }
+    ref_value_set {
+        varchar value_set PK
+        varchar code PK
+        varchar code_system
+        varchar description
+    }
+    cohort_diabetes {
+        varchar patient_id PK
+        int age_at_period_end
+        date diabetes_onset_date
+        int encounters_in_period
+        varchar attributed_provider_id
+        varchar attributed_org_id
+    }
+    patient_care_gaps {
+        varchar patient_id PK
+        tinyint a1c_tested
+        tinyint a1c_poor_control
+        tinyint eye_exam_done
+        tinyint kidney_eval_done
+        tinyint open_screening_gaps
+    }
